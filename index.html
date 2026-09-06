@@ -8,6 +8,9 @@
 <meta name="author" content="Hyeongmo Kim">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="canonical" href="https://hmstory.github.io/my-portfolio/">
+<link rel="alternate" hreflang="en" href="https://hmstory.github.io/my-portfolio/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://hmstory.github.io/my-portfolio/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://hmstory.github.io/my-portfolio/">
 
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://hmstory.github.io/my-portfolio/">
@@ -27,6 +30,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://img.youtube.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -43,9 +47,13 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{color-scheme:dark}
 body{
   font-family:var(--sans); background:var(--bg); color:var(--text);
   line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  /* 5,6) 모바일 탭 지연 제거 + 기본 탭 하이라이트를 의도한 색으로 */
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:var(--signal-soft);
 }
 /* grain — breaks the digital flatness */
 body::after{
@@ -64,14 +72,17 @@ a{color:inherit}
 .mono{font-family:var(--mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.wrap{max-width:var(--wrap);margin:0 auto;
+  padding-left:max(32px,env(safe-area-inset-left));
+  padding-right:max(32px,env(safe-area-inset-right))}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);
   background:rgba(12,11,10,.72);backdrop-filter:blur(14px) saturate(140%);
   border-bottom:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
-.nav-in{max-width:var(--wrap);margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:28px}
+.nav-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:28px;
+  padding:14px max(32px,env(safe-area-inset-right)) 14px max(32px,env(safe-area-inset-left))}
 .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:.9375rem;letter-spacing:-.01em;
   text-decoration:none;margin-right:auto}
 .brand-mark{display:flex;align-items:flex-end;gap:2px;height:15px}
@@ -223,7 +234,8 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
-  .wrap,.nav-in{padding-left:20px;padding-right:20px}
+  .wrap,.nav-in{padding-left:max(20px,env(safe-area-inset-left));
+    padding-right:max(20px,env(safe-area-inset-right))}
   .nav-links{display:none}
   .hero{min-height:auto;padding:116px 0 56px}
   .wave{height:42px;gap:2px}
@@ -332,12 +344,12 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
             </div>
           </div>
           <a class="media" href="https://www.youtube.com/watch?v=0hnPuWUQ4Pk" target="_blank" rel="noopener">
-            <img src="https://img.youtube.com/vi/0hnPuWUQ4Pk/maxresdefault.jpg" alt="Introduction video for the AUDIC AI voice platform" loading="lazy">
+            <img width="1280" height="720" src="https://img.youtube.com/vi/0hnPuWUQ4Pk/maxresdefault.jpg" alt="Introduction video for the AUDIC AI voice platform" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
           <p class="media-note"><span lang="en">🎧 Audio Drama Written by Me</span><span lang="ko">🎧 직접 집필한 오디오 드라마</span></p>
           <a class="media" href="https://www.youtube.com/watch?v=UagIRYEEIfI" target="_blank" rel="noopener">
-            <img src="https://img.youtube.com/vi/UagIRYEEIfI/maxresdefault.jpg" alt="AI audio drama produced from my own script" loading="lazy">
+            <img width="1280" height="720" src="https://img.youtube.com/vi/UagIRYEEIfI/maxresdefault.jpg" alt="AI audio drama produced from my own script" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
           <a class="link" href="https://amenable-laugh-154.notion.site/fb2da06c411c4460b983b342f36fe3de?pvs=74" target="_blank" rel="noopener">
@@ -362,7 +374,7 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
             <span lang="en">🔒 Weekly English Meetings with Global Team</span><span lang="ko">🔒 글로벌 팀 주 1회 영어 미팅</span>
           </div>
           <a class="media" href="https://www.youtube.com/watch?v=kcb8OI46uTA" target="_blank" rel="noopener">
-            <img src="https://img.youtube.com/vi/kcb8OI46uTA/maxresdefault.jpg" alt="Music video combining AI-generated music and AI-generated video" loading="lazy">
+            <img width="1280" height="720" src="https://img.youtube.com/vi/kcb8OI46uTA/maxresdefault.jpg" alt="Music video combining AI-generated music and AI-generated video" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
         </div>
@@ -476,7 +488,7 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
             <span lang="ko"><strong>개국 18주년 특집방송 연출·제작</strong><br>'춘향가'를 아나운서 윤태진과 소리꾼 유태평양이 젊은 감각으로 해석하는 방송을 기획하고 연출했습니다. 유튜브와 지상파 라디오를 동시 송출했습니다.</span>
           </p>
           <a class="media" href="https://www.youtube.com/watch?v=8kz39iPvCEk" target="_blank" rel="noopener">
-            <img src="https://img.youtube.com/vi/8kz39iPvCEk/maxresdefault.jpg" alt="18th anniversary special broadcast of Gugak Broadcasting System" loading="lazy">
+            <img width="1280" height="720" src="https://img.youtube.com/vi/8kz39iPvCEk/maxresdefault.jpg" alt="18th anniversary special broadcast of Gugak Broadcasting System" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
         </div>
@@ -505,7 +517,7 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
             <span lang="en">Voice Sample</span><span lang="ko">음성 샘플</span>
           </div>
           <a class="media" href="https://www.youtube.com/watch?v=ZafaT7ibW9I" target="_blank" rel="noopener">
-            <img src="https://img.youtube.com/vi/ZafaT7ibW9I/maxresdefault.jpg" alt="Podcast episode hosted by Hyeongmo Kim, used as a voice sample" loading="lazy">
+            <img width="1280" height="720" src="https://img.youtube.com/vi/ZafaT7ibW9I/maxresdefault.jpg" alt="Podcast episode hosted by Hyeongmo Kim, used as a voice sample" loading="lazy">
             <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
             </a>
         </div>
@@ -598,22 +610,42 @@ footer{margin-top:88px;border-top:1px solid var(--line);padding:44px 0 60px}
   var root = document.documentElement;
   var buttons = document.querySelectorAll('[data-set-lang]');
 
-  function setLang(lang, remember) {
+  function valid(lang) { return lang === 'ko' || lang === 'en'; }
+
+  function setLang(lang, fromUser) {
     root.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang === 'ko' ? 'ko' : 'en');
+    root.setAttribute('lang', lang);
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', String(buttons[i].dataset.setLang === lang));
     }
-    if (remember) {
-      try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+    if (!fromUser) return;
+    try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+    // Put the choice in the URL so a link can carry the language with it —
+    // sending this page to someone whose browser is set to the other language
+    // should still open in the language it was shared in.
+    if (window.history && history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
     }
   }
 
+  // ?lang= wins over a remembered choice, which wins over the browser's own.
+  var fromUrl = null;
+  try { fromUrl = new URL(window.location.href).searchParams.get('lang'); } catch (e) { /* old browser */ }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
-  var browserIsKorean = (navigator.language || '').toLowerCase().indexOf('ko') === 0;
-  var initial = (saved === 'ko' || saved === 'en') ? saved : (browserIsKorean ? 'ko' : 'en');
+  var browserLangs = navigator.languages || [navigator.language || ''];
+  var browserIsKorean = String(browserLangs[0] || '').toLowerCase().indexOf('ko') === 0;
+
+  var initial = valid(fromUrl) ? fromUrl
+              : valid(saved) ? saved
+              : (browserIsKorean ? 'ko' : 'en');
   setLang(initial, false);
+  // A shared ?lang= link should also stick for that visitor.
+  if (valid(fromUrl)) {
+    try { localStorage.setItem('lang', fromUrl); } catch (e) { /* private mode */ }
+  }
 
   for (var b = 0; b < buttons.length; b++) {
     buttons[b].addEventListener('click', function () {
