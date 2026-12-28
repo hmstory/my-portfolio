@@ -178,6 +178,12 @@ a{color:inherit}
 .media-cap{position:absolute;left:14px;bottom:11px;z-index:2;font-size:.75rem;color:var(--bg)}
 .work .media-note{font-size:.9375rem;font-weight:700;color:var(--text);margin-top:32px;margin-bottom:-8px}
 
+/* 학부 캠퍼스 구분: 신촌=구릿빛, 원주=청회색 (명도 차이도 있어 색 구분이 어려워도 읽힘) */
+.work .campus{font-weight:700}
+.work .campus.sinchon{color:var(--signal)}
+.work .campus.wonju{color:#3F5E7A}
+/* 이중전공 = 학위 종류 → 캠퍼스 색과 겹치지 않게 먹색 칩 (Skills의 key 칩과 같은 모양) */
+.work .campus.dual{color:var(--bg);background:var(--ink);padding:1px 8px;margin:0 2px;font-size:.875em;white-space:nowrap}
 /* ---------- skills ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{font-size:.9375rem;font-weight:500;color:var(--text-2);background:var(--card);padding:9px 16px}
@@ -522,7 +528,7 @@ footer{margin-top:112px;border-top:2px solid var(--ink);padding:40px 0 64px}
             <h3><span lang="en">Yonsei University</span><span lang="ko">연세대학교</span></h3>
             <span class="badge mute">B.A.</span>
           </div>
-          <p><span lang="en">B.A. Dual Major · Psychology (Sinchon) / International Relations (Wonju)<br>2005 — 2013</span><span lang="ko">학사 · 이중전공 · 심리학 (신촌) / 국제관계학 (원주)<br>2005 — 2013</span></p>
+          <p><span lang="en">B.A. <span class="campus dual">Dual Major</span> · Psychology <span class="campus sinchon">(Sinchon)</span> / International Relations <span class="campus wonju">(Wonju)</span><br>2005 — 2013</span><span lang="ko">학사 · <span class="campus dual">이중전공</span> · 심리학 <span class="campus sinchon">(신촌)</span> / 국제관계학 <span class="campus wonju">(원주)</span><br>2005 — 2013</span></p>
         </div>
       </div>
     </article>
